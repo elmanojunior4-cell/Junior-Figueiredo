@@ -74,6 +74,16 @@ if command -v claude >/dev/null; then
   else claude mcp add --scope user scrapling -- "$SV/bin/scrapling-mcp" && FEITO+=("MCP scrapling no Claude Code"); fi
 else PULADO+=("MCP scrapling (comando claude não encontrado)"); fi
 
+# ---------- 4. /watch (claude-video): o Claude "assiste" vídeos por link ou arquivo (MIT) ----------
+# Baixa com yt-dlp, tira quadros com ffmpeg e usa a legenda do vídeo ou transcrição. Conferido em 30/11/2026 (commit 03ceb42).
+if command -v claude >/dev/null; then
+  if claude plugin list 2>/dev/null | grep -q 'watch@claude-video'; then PULADO+=("plugin /watch (já instalado)")
+  else
+    claude plugin marketplace add bradautomates/claude-video >/dev/null 2>&1 || true
+    claude plugin install watch@claude-video && FEITO+=("plugin /watch") || PULADO+=("plugin /watch (falhou; dentro do Claude: /plugin marketplace add bradautomates/claude-video e /plugin install watch@claude-video)")
+  fi
+else PULADO+=("plugin /watch (comando claude não encontrado)"); fi
+
 # ---------- Resumo ----------
 echo; echo "== FEITO";  printf '  %s\n' "${FEITO[@]:-nada}"
 echo "== PULADO"; printf '  %s\n' "${PULADO[@]:-nada}"

@@ -48,6 +48,7 @@ CLAUDE.global.md     orientações gerais (vai para ~/.claude/CLAUDE.md)
 - **motion-video-director (mattypark):** dirige um vídeo de motion graphics do briefing ao render. Sem licença declarada, então é só para uso interno.
 - **threejs-skills (cloudai-x):** 13 skills de cenas 3D.
 - **shorts (claude-shorts):** corta um vídeo longo em cortes verticais com legenda.
+- **/watch (bradautomates/claude-video):** plugin que faz o Claude "assistir" um vídeo por link (YouTube, Instagram, TikTok) ou arquivo: baixa, tira quadros e lê a legenda ou transcreve. Na primeira vez que usar `/watch`, ele mesmo termina de configurar e pergunta como transcrever quando o vídeo não tem legenda. Prefira a opção local (whisperx), sem chave de API.
 - **Scrapling (D4Vinci):** coleta dados de sites para pesquisa de concorrentes, preços e referências. Instala a biblioteca em `~/.scrapling-venv`, a skill `scrapling-official` e o servidor MCP `scrapling` no Claude Code. Use só em dados públicos e respeite os termos de cada site e a LGPD; não use para coletar dados pessoais.
 
 Ficaram de fora: **MotionClone** (código de pesquisa que pede placa NVIDIA, não roda bem no Mac), **awesome-claude-video-skills** e **iart-ai/motion-skills** (são índices de outros repositórios, não skills), **Ghost Editor** e o segundo pacote de Three.js (duplicam o que já tem). FFmpeg, Whisper, Premiere e HyperFrames já estavam cobertos.
