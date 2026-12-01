@@ -23,7 +23,8 @@ Leia ~/estudio-jf-config/claude-setup/LEIA-ME.md e faça a seção "Passos para 
    - teste: `echo '{"tool_input":{"command":"pkill -f prpr"}}' | ~/.claude/hooks/bloqueia-comandos-arriscados.sh; echo $?` deve imprimir a mensagem de bloqueio e `2`. Com `ls` deve dar `0`.
 3. **Erro "python: command not found":** encontre os hooks que chamam `python` (em `~/.claude/settings.json` e nos plugins em `~/.claude/plugins/`). Onde a configuração for do Júnior, troque por `python3`. Se estiver dentro de um plugin, diga qual é e se vale desativar ou reinstalar.
 4. **Skills:** as skills do Júnior vêm do claude.ai. Abra `claude-setup/dist` no Finder (`open`) e lembre o Júnior de subir os zips em claude.ai → Configurações → Capacidades → Skills (as novas são `edicao-premiere` e `backup-casamento`).
-5. Termine com uma tabela: FEITO / PENDENTE / O QUE O JÚNIOR PRECISA FAZER À MÃO.
+5. **Vídeo para o marketing (30/11/2026):** rode `bash claude-setup/externas/instalar-video-marketing.sh`. Instala yt-dlp, ffmpeg, node e jq pelo Homebrew e as skills de terceiros em `~/.claude/skills` (motion graphics, Three.js, Shorts), em versões fixas já conferidas. Não sobrescreve nada que já exista. Inclua o resumo FEITO/PULADO dele na tabela final.
+6. Termine com uma tabela: FEITO / PENDENTE / O QUE O JÚNIOR PRECISA FAZER À MÃO.
 
 ## O que tem aqui
 
@@ -37,6 +38,18 @@ dist/                um zip por skill, para subir no claude.ai
 hooks/               hook de segurança + trecho do settings.json
 CLAUDE.global.md     orientações gerais (vai para ~/.claude/CLAUDE.md)
 ```
+
+### Vídeo para o marketing (30/11/2026)
+
+`externas/instalar-video-marketing.sh` instala, da lista "15 repos para virar editor de vídeo":
+
+- **yt-dlp:** baixa vídeos de referência (YouTube, Instagram) para estudar.
+- **motion-graphics (Barty-Bart):** `motion-broll` (grafismo animado no ritmo da fala), `explainer-high-energy` (promo de 12 a 20 s), `explainer-engaging`, `explainer-default`, `sound-effects`, `object-separation` (recorta pessoa ou produto do fundo).
+- **motion-video-director (mattypark):** dirige um vídeo de motion graphics do briefing ao render. Sem licença declarada, então é só para uso interno.
+- **threejs-skills (cloudai-x):** 13 skills de cenas 3D.
+- **shorts (claude-shorts):** corta um vídeo longo em cortes verticais com legenda.
+
+Ficaram de fora: **MotionClone** (código de pesquisa que pede placa NVIDIA, não roda bem no Mac), **awesome-claude-video-skills** e **iart-ai/motion-skills** (são índices de outros repositórios, não skills), **Ghost Editor** e o segundo pacote de Three.js (duplicam o que já tem). FFmpeg, Whisper, Premiere e HyperFrames já estavam cobertos.
 
 ### Vindo do relatório /insights (14/11/2026)
 
